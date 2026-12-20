@@ -23,6 +23,8 @@ PALETTE = [
 
 class _BaseChart(tk.Canvas):
     def __init__(self, parent, title: str = "", bg: str = "#FFFFFF", **kwargs):
+        kwargs.setdefault("width", 240)
+        kwargs.setdefault("height", 160)
         super().__init__(parent, bg=bg, highlightthickness=0, **kwargs)
         self.title = title
         self._bg = bg

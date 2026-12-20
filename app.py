@@ -627,16 +627,27 @@ class HouseApp(tk.Tk):
                     raise ValueError("HTTP error")
                 im = Image.open(io.BytesIO(resp.content)).convert("RGB")
                 im.thumbnail((170, 126))
-                photo = ImageTk.PhotoImage(im)
 
                 def apply_img():
-                    if token == self._img_token:
+                    if token == self._img_token and self.winfo_exists():
+                        photo = ImageTk.PhotoImage(im)
                         self.thumb_photo = photo
                         self.thumb_lbl.config(image=photo, text="")
 
-                self.after(0, apply_img)
+                try:
+                    self.after(0, apply_img)
+                except tk.TclError:
+                    pass
             except Exception:
-                self.after(0, lambda: self.thumb_lbl.config(image="", text="圖片無法載入") if token == self._img_token else None)
+                try:
+                    self.after(
+                        0,
+                        lambda: self.thumb_lbl.config(image="", text="圖片無法載入")
+                        if token == self._img_token and self.winfo_exists()
+                        else None,
+                    )
+                except tk.TclError:
+                    pass
 
         threading.Thread(target=worker, daemon=True).start()
 
