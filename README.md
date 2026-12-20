@@ -9,14 +9,13 @@
 ├── app.py                        # Tkinter 桌面主程式（買房查詢／賣房估價／視覺化／收藏）
 ├── db_manager.py                 # SQLite 資料清洗、去重與查詢層（HouseDB）
 ├── charts.py                     # Tkinter Canvas 互動式圖表元件
-├── houses.db                     # SQLite 資料庫（透過 Git LFS 管理）
+├── houses.db                     # 本機 SQLite 資料庫（已忽略，不納入版控）
 ├── docs/
 │   └── screenshots/              # README 介面預覽截圖
 ├── crawler/
 │   ├── get_house_thread_v4.py    # 591 桃園售屋多執行緒爬蟲（寫入根目錄 houses.db）
 │   └── tools.py                  # Selenium / requests 工具函式
 ├── requirements.txt              # 相依套件清單
-├── .gitattributes                # Git LFS 設定
 └── .gitignore                    # Git 忽略清單
 ```
 
@@ -28,11 +27,7 @@
 pip install -r requirements.txt
 ```
 
-> 若使用 Git clone 取得專案，請先確認已安裝 [Git LFS](https://git-lfs.com/)，以下載完整的 `houses.db`：
-> ```powershell
-> git lfs install
-> git lfs pull
-> ```
+> `houses.db` 體積較大且不納入 Git 版控，請自行備份至本機根目錄，或執行下方爬蟲程式重新建立。
 
 ## 使用方式
 
