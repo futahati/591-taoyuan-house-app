@@ -10,6 +10,8 @@
 ├── db_manager.py                 # SQLite 資料清洗、去重與查詢層（HouseDB）
 ├── charts.py                     # Tkinter Canvas 互動式圖表元件
 ├── houses.db                     # SQLite 資料庫（透過 Git LFS 管理）
+├── docs/
+│   └── screenshots/              # README 介面預覽截圖
 ├── crawler/
 │   ├── get_house_thread_v4.py    # 591 桃園售屋多執行緒爬蟲（寫入根目錄 houses.db）
 │   └── tools.py                  # Selenium / requests 工具函式
@@ -48,6 +50,20 @@ python app.py
 cd crawler
 python get_house_thread_v4.py
 ```
+
+## 介面預覽
+
+### 買房查詢
+![買房查詢](docs/screenshots/buy.png)
+
+### 賣房估價
+![賣房估價](docs/screenshots/sell.png)
+
+### 數據視覺化
+![數據視覺化](docs/screenshots/viz.png)
+
+### 收藏比較
+![收藏比較](docs/screenshots/fav.png)
 
 ## 功能簡介
 
