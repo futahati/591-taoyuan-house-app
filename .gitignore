@@ -1,0 +1,27 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# SQLite temporary files
+*.db-journal
+*.db-wal
+*.db-shm
+crawler/*.db
+
+# Exported data & local logs
+*.csv
+*.log
+conversation_log.txt
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
